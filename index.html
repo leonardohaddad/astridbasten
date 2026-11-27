@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nervenarzt bricht sein Schweigen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a47;
+    --red: #b33a36;
+    --paper: #f6f6f4;
+    --ink: #0f2a47;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+  /* Top bar */
+  .topbar { background: var(--navy); color: #fff; font-size: 14px; }
+  .topbar .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; min-height: 40px; padding-top: env(safe-area-inset-top);
+  }
+  .secure { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .secure svg { width: 14px; height: 14px; flex: none; }
+  #today { white-space: nowrap; }
+
+  /* Alert bar */
+  .alert { background: var(--red); color: #fff; font-size: 14px; }
+  .alert .wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; padding-top: 12px; padding-bottom: 12px; text-align: left;
+  }
+  .alert .icon { flex: none; font-size: 18px; line-height: 1; }
+  .alert b {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .14em; font-weight: 600; margin-right: 6px;
+  }
+
+  /* Headline */
+  h1 {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(24px, 6.6vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-align: center;
+    padding: 20px 0 18px;
+    text-wrap: balance;
+  }
+
+  /* Video */
+  .video { max-width: 720px; margin: 0 auto 32px; }
+  .video-placeholder {
+    aspect-ratio: 16 / 9;
+    background: #000; color: #9aa6b2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-align: center; padding: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .topbar { font-size: 12px; }
+    .alert { font-size: 13px; }
+    .alert b { display: block; margin: 0 0 2px; }
+    .wrap { padding: 0 14px; }
+    .video { margin: 0 -14px 24px; } /* full-bleed video on phones */
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Sichere &amp; verschlüsselte Verbindung
+    </span>
+    <span id="today"></span>
+  </div>
+</div>
+
+<div class="alert">
+  <div class="wrap">
+    <span class="icon" aria-hidden="true">⚠️</span>
+    <span><b>STRENG VERTRAULICH:</b> Dieses Video wurde bereits 3-mal gelöscht. Es kann jederzeit endgültig vom Netz genommen werden.</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Nervenarzt bricht sein Schweigen: Was wirklich hinter brennenden Nervenschmerzen steckt – und was Sie in 21 Tagen selbst tun können</h1>
+
+  <section class="video">
+    <!-- VTURB: cole aqui o código de embed da Vturb (substitua o bloco .video-placeholder abaixo) -->
+    <div class="video-placeholder">Video wird geladen …</div>
+  </section>
+</main>
+
+<script>
+  document.getElementById("today").textContent =
+    new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+</script>
+</body>
+</html>
