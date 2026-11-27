@@ -68,6 +68,26 @@
     font-size: 14px; text-align: center; padding: 16px;
   }
 
+  /* Buy button (hidden until the video reaches the delay) */
+  .esconder { display: none; }
+  .cta { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+  .cta a {
+    display: block;
+    background: #1f9d55;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(20px, 5.4vw, 26px);
+    letter-spacing: .02em;
+    padding: 18px 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 0 #157a40;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 3px 0 #157a40; }
+  @keyframes pulse { 50% { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .cta a { animation: none; } }
+
   @media (max-width: 480px) {
     .topbar { font-size: 12px; }
     .alert { font-size: 13px; }
@@ -103,7 +123,22 @@
     <vturb-smartplayer id="vid-6b099197d6ec7a506bfcc4c8" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
     <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/players/6b099197d6ec7a506bfcc4c8/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
   </section>
+
+  <!-- Botão de compra: aparece em 21:14 do vídeo -->
+  <div class="cta esconder">
+    <a id="buy" href="https://www.direct-offers.com/r/3TqwinL2wfDR">JETZT KAUFEN</a>
+  </div>
 </main>
+
+<script>
+  // Mostra o botão quando o vídeo chegar em 21:14 (1274 segundos).
+  // persist: quem já viu o botão uma vez, vê direto ao voltar na página.
+  var delaySeconds = 21 * 60 + 14;
+  var player = document.querySelector("vturb-smartplayer");
+  player.addEventListener("player:ready", function () {
+    player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
+  });
+</script>
 
 <script>
   document.getElementById("today").textContent =
