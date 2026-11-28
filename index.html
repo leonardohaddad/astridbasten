@@ -95,6 +95,25 @@
   .footer nav a { color: #c9d6e3; text-decoration: underline; text-underline-offset: 3px; }
   .footer p { max-width: 800px; }
 
+  /* Cookie banner */
+  .consent {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    background: #fff; color: #1d2b3a; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+    font-size: 14px; line-height: 1.5;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .consent[hidden] { display: none; }
+  .consent .inner { max-width: 980px; margin: 0 auto; }
+  .consent p { margin-bottom: 12px; }
+  .consent a { color: inherit; }
+  .consent .btns { display: flex; gap: 10px; }
+  .consent button {
+    flex: 1; font: inherit; font-weight: 600; font-size: 15px;
+    padding: 12px; border-radius: 8px; cursor: pointer;
+    border: 2px solid var(--navy); background: #fff; color: var(--navy);
+  }
+  .consent button.accept { background: var(--navy); color: #fff; }
+
   @media (max-width: 480px) {
     .topbar { font-size: 12px; }
     .alert { font-size: 13px; }
@@ -149,6 +168,62 @@
     <p>Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie eine gesunde Lebensweise. Außerhalb der Reichweite von kleinen Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden.</p>
   </div>
 </footer>
+
+<!-- Banner de cookies: o Meta Pixel só carrega depois que o visitante aceita -->
+<div class="consent" id="consent" hidden>
+  <div class="inner">
+    <p>Wir verwenden Cookies und den Meta Pixel, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="#">Datenschutzerklärung</a>.</p>
+    <div class="btns">
+      <button type="button" id="consent-decline">Ablehnen</button>
+      <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Meta Pixel (ID 1460016896098460), só carrega com consentimento.
+  var PIXEL_ID = "1460016896098460";
+  var CONSENT_KEY = "consent-marketing";
+
+  function loadPixel() {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  var banner = document.getElementById("consent");
+  var choice = localStorage.getItem(CONSENT_KEY);
+  if (choice === "yes") loadPixel();
+  else if (choice !== "no") banner.hidden = false;
+
+  document.getElementById("consent-accept").addEventListener("click", function () {
+    localStorage.setItem(CONSENT_KEY, "yes");
+    banner.hidden = true;
+    loadPixel();
+  });
+  document.getElementById("consent-decline").addEventListener("click", function () {
+    localStorage.setItem(CONSENT_KEY, "no");
+    banner.hidden = true;
+  });
+
+  // Clique no botão de compra = InitiateCheckout.
+  // Espera um instante para o evento sair antes de ir para o pagamento.
+  document.getElementById("buy").addEventListener("click", function (e) {
+    if (!window.fbq) return;
+    e.preventDefault();
+    var url = this.href;
+    fbq('track', 'InitiateCheckout');
+    setTimeout(function () { window.location.href = url; }, 300);
+  });
+</script>
 
 <script>
   // Mostra o botão quando o vídeo chegar em 21:14 (1274 segundos).
