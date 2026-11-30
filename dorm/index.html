@@ -469,7 +469,7 @@
 <script>
   // Mostra as ofertas quando o vídeo chegar em 45:00 (2700 segundos).
   // persist: quem já viu o botão uma vez, vê direto ao voltar na página.
-  var delaySeconds = 45 * 60;
+  var delaySeconds = 38 * 60 + 48;
   var player = document.querySelector("vturb-smartplayer");
   player.addEventListener("player:ready", function () {
     player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
