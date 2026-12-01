@@ -261,8 +261,8 @@
   <h1>Abnehm-Experte bricht sein Schweigen: Warum viele Menschen trotz Diäten nicht abnehmen – und was Sie in 21 Tagen selbst tun können</h1>
 
   <section class="video">
-    <vturb-smartplayer id="vid-6b0c5004f6a0ffa417b3f7dc" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/players/6b0c5004f6a0ffa417b3f7dc/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    <vturb-smartplayer id="ab-6b0f40ec577f7e5042ae150a" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer>
+    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/ab-test/6b0f40ec577f7e5042ae150a/player.js", s.async=!0,document.head.appendChild(s); </script>
   </section>
 
   <!-- Ícones de pagamento (usados nos 3 cards) -->
@@ -467,11 +467,17 @@
 </script>
 
 <script>
-  // Mostra as ofertas quando o vídeo chegar em 45:00 (2700 segundos).
-  // persist: quem já viu o botão uma vez, vê direto ao voltar na página.
-  var delaySeconds = 38 * 60 + 48;
+  // Teste A/B do Vturb: o player sorteia uma VSL e troca o id do elemento
+  // para "vid-<id do vídeo>". Cada VSL mostra as ofertas no seu próprio pitch.
+  // persist: quem já viu as ofertas uma vez, vê direto ao voltar na página.
+  var DELAYS = {
+    "vid-6b0f40f5866b4fe39569d36c": 38 * 60 + 48, // VSL 1 (2328 s)
+    "vid-6b0f3f342f8311091cb43f9c": 38 * 60 + 15  // VSL 2 (2295 s)
+  };
+  var DELAY_FALLBACK = 38 * 60 + 15; // se o id não bater, usa o menor
   var player = document.querySelector("vturb-smartplayer");
   player.addEventListener("player:ready", function () {
+    var delaySeconds = DELAYS[player.id] || DELAY_FALLBACK;
     player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
   });
 </script>
