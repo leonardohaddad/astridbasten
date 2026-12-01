@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gesundheit</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@600&family=Poppins:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a47;
+    --red: #b33a36;
+    --paper: #f6f6f4;
+    --ink: #0f2a47;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+  /* Barra vermelha do topo */
+  .catbar { background: #a90503; color: #fff; padding-top: env(safe-area-inset-top); }
+  .catbar .wrap {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 700; font-size: 18px; letter-spacing: .16em; text-align: center;
+    min-height: 52px; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Top bar */
+  .topbar { background: var(--navy); color: #fff; font-size: 14px; }
+  .topbar .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; min-height: 40px; padding-top: env(safe-area-inset-top);
+  }
+  .secure { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .secure svg { width: 14px; height: 14px; flex: none; }
+  #today { white-space: nowrap; }
+
+  /* Alert bar */
+  .alert { background: var(--red); color: #fff; font-size: 14px; }
+  .alert .wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; padding-top: 12px; padding-bottom: 12px; text-align: left;
+  }
+  .alert .icon { flex: none; font-size: 18px; line-height: 1; }
+  .alert b {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .14em; font-weight: 600; margin-right: 6px;
+  }
+
+  /* Headline */
+  h1 {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(24px, 6.6vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-align: center;
+    padding: 20px 0 18px;
+    text-wrap: balance;
+  }
+
+  /* Video */
+  .video { max-width: 720px; margin: 24px auto 32px; }
+  .video-placeholder {
+    aspect-ratio: 16 / 9;
+    background: #000; color: #9aa6b2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-align: center; padding: 16px;
+  }
+
+  /* ---------- Offers (hidden until the video reaches the delay) ---------- */
+  .esconder { display: none; }
+  .offers {
+    --wine: #7a0000; --bar: #7a0000; --gold: #f2b340; --orange: #f39200;
+    background: var(--wine);
+    box-shadow: 0 0 0 100vmax var(--wine); clip-path: inset(0 -100vmax); /* fundo vermelho de ponta a ponta */
+    padding: 30px 0 34px;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .offer-grid { display: grid; gap: 24px; max-width: 1000px; margin: 0 auto; }
+
+  .offer {
+    background: #fff; color: #111; text-align: center;
+    border: 3px solid #111; border-radius: 22px; overflow: hidden;
+    padding-bottom: 22px; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  }
+  .offer > header {
+    background: var(--bar); color: #fff; margin-top: 22px;
+    font-weight: 300; font-size: clamp(22px, 6.4vw, 30px); letter-spacing: .06em; text-transform: uppercase;
+    padding: 12px 10px;
+  }
+  .offer.featured > header { background: var(--gold); margin-top: 0; padding: 16px 10px; }
+  .offer h3 { font-weight: 700; font-size: 22px; letter-spacing: .02em; margin-top: 16px; text-transform: uppercase; }
+  .offer .supply { font-weight: 600; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; }
+  .offer img { display: block; width: 78%; max-width: 300px; height: auto; margin: 10px auto 4px; }
+
+  .offer .old { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: #444; }
+  .offer .old s { color: #d10000; font-size: 26px; font-weight: 800; text-decoration-thickness: 3px; margin-left: 4px; }
+  .offer .price { display: inline-flex; align-items: flex-start; gap: 6px; line-height: .9; margin: 6px 0 14px; }
+  .offer .price .cur { font-weight: 700; font-size: 26px; margin-top: 4px; }
+  .offer .price .num { font-weight: 800; font-size: 84px; letter-spacing: -.02em; }
+  .offer .price .unit { font-weight: 500; font-size: 14px; text-align: left; margin-top: 10px; line-height: 1.6; }
+
+  .offer ul { list-style: none; margin: 0 0 12px; }
+  .offer li { font-weight: 600; font-size: 19px; margin: 8px 0; }
+  .offer li::before { content: "✔ "; }
+  .offer li.caps { text-transform: uppercase; }
+
+  .offer .total { font-size: 15px; letter-spacing: .02em; }
+  .offer .total s { color: #777; }
+  .offer .total b { font-size: 18px; font-weight: 700; }
+  .offer .pill {
+    display: inline-block; border-radius: 10px; padding: 3px 12px; margin: 6px 0 14px;
+    font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  }
+  .offer .pill.free { background: var(--gold); }
+  .offer .pill.paid { background: #111; }
+
+  .offer .buy {
+    display: block; margin: 0 16px; padding: 16px 10px; border-radius: 6px;
+    background: linear-gradient(#f5a000, #e57d00); color: #111; text-decoration: none;
+    font-weight: 800; font-size: 21px; letter-spacing: .01em;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,.18), 0 3px 0 #b85f00;
+  }
+  .offer .buy:active { transform: translateY(2px); }
+  .offer.featured .buy { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.03); } }
+  @media (prefers-reduced-motion: reduce) { .offer.featured .buy { animation: none; } }
+
+  .pay { display: flex; justify-content: center; gap: 6px; margin: 14px 0 6px; }
+  .pay svg { width: 40px; height: 26px; border-radius: 4px; background: #fff; border: 1px solid #cfd4dc; }
+  .offer .fine { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; color: #666; margin: 6px 16px 0; }
+
+  /* Desktop: 2 | 6 | 3, o de 6 maior */
+  @media (min-width: 900px) {
+    .offer-grid { grid-template-columns: 1fr 1.05fr 1fr; align-items: center; gap: 20px; }
+    .offer.o2 { order: 1; } .offer.featured { order: 2; padding-bottom: 30px; } .offer.o3 { order: 3; }
+    .offer.featured h3 { font-size: 24px; }
+    .offer > header { font-size: 22px; white-space: nowrap; }
+    .offer .price .num { font-size: 76px; }
+    .offer li { font-size: 17px; }
+    .offer .buy { font-size: 19px; }
+  }
+
+  /* Guarantee / support block */
+  .support {
+    max-width: 640px; margin: 34px auto 10px; text-align: center;
+    background: #041027; color: #fff; border: 2px solid #1c3a63; border-radius: 18px;
+    padding: 26px 22px 30px;
+  }
+  .support .seal { width: 150px; height: 150px; margin: 0 auto 16px; display: block; }
+  .support h4 { font-family: "Source Sans 3", sans-serif; font-weight: 800; font-size: clamp(24px, 6.5vw, 30px); line-height: 1.2; }
+  .support .sub { text-decoration: underline; text-underline-offset: 3px; font-size: clamp(18px, 5vw, 22px); margin: 6px 0 18px; }
+  .support p { font-size: 17px; line-height: 1.5; margin-top: 14px; }
+
+  @media (max-width: 480px) {
+    .trust { border-radius: 0; margin-left: -14px; margin-right: -14px; font-size: 12px; justify-content: flex-start; flex-direction: column; align-items: flex-start; padding-left: 18px; }
+  }
+
+  /* Footer (roxo) */
+  .footer { background: #520060; color: #fff; text-align: center; font-size: 15px; line-height: 1.6; }
+  .footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 34px 0; font-weight: 700; }
+  .footer nav a { color: #fff; text-decoration: none; }
+  .footer nav a:hover { text-decoration: underline; }
+  .footer .foot2 { border-top: 2px solid #1a0020; padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); color: #e6d4ea; }
+  .footer .foot2 p { max-width: 760px; margin: 0 auto 22px; }
+  .footer .support-line { color: #fff; font-size: 17px; }
+  .footer .support-line a { color: #fff; text-decoration: none; }
+  .footer .small { font-size: 13px; color: #c9aecf; }
+
+  /* Cookie banner */
+  .consent {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+    background: #fff; color: #1d2b3a; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+    font-size: 14px; line-height: 1.5;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .consent[hidden] { display: none; }
+  .consent .inner { max-width: 980px; margin: 0 auto; }
+  .consent p { margin-bottom: 12px; }
+  .consent a { color: inherit; }
+  .consent .btns { display: flex; gap: 10px; }
+  .consent button {
+    flex: 1; font: inherit; font-weight: 600; font-size: 15px;
+    padding: 12px; border-radius: 8px; cursor: pointer;
+    border: 2px solid var(--navy); background: #fff; color: var(--navy);
+  }
+  .consent button.accept { background: var(--navy); color: #fff; }
+
+  @media (max-width: 480px) {
+    .topbar { font-size: 12px; }
+    .alert { font-size: 13px; }
+    .alert b { display: block; margin: 0 0 2px; }
+    .wrap { padding: 0 14px; }
+    .video { margin: 0 -14px 24px; } /* full-bleed video on phones */
+  }
+</style>
+</head>
+<body>
+
+<div class="catbar">
+  <div class="wrap">GESUNDHEIT</div>
+</div>
+
+<main class="wrap">
+
+  <section class="video">
+    <vturb-smartplayer id="ab-6b0f56620789bc0ba665b623" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer>
+    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/ab-test/6b0f56620789bc0ba665b623/player.js", s.async=!0,document.head.appendChild(s); </script>
+  </section>
+
+  <!-- Ícones de pagamento (usados nos 3 cards) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pay-visa" viewBox="0 0 50 32"><text x="25" y="21.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="14" fill="#1a1f71">VISA</text></symbol>
+    <symbol id="pay-mc" viewBox="0 0 50 32"><circle cx="20" cy="16" r="9" fill="#eb001b"/><circle cx="30" cy="16" r="9" fill="#f79e1b"/><path d="M25 8.5a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#ff5f00"/></symbol>
+    <symbol id="pay-paypal" viewBox="0 0 50 32"><text x="25" y="20.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-style="italic" font-size="12"><tspan fill="#003087">Pay</tspan><tspan fill="#009cde">Pal</tspan></text></symbol>
+    <symbol id="pay-klarna" viewBox="0 0 50 32"><rect x="3" y="7" width="44" height="18" rx="4" fill="#ffb3c7"/><text x="25" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#0b051d">Klarna.</text></symbol>
+    <symbol id="pay-amex" viewBox="0 0 50 32"><rect width="50" height="32" fill="#2e77bc"/><text x="25" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="10" fill="#fff">AMEX</text></symbol>
+    <symbol id="pay-discover" viewBox="0 0 50 32"><text x="25" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8.5" fill="#222">DISC<tspan fill="#f58220">O</tspan>VER</text></symbol>
+  </svg>
+
+  <!-- Ofertas: aparecem no pitch de cada VSL (21:22 / 21:19). Ordem no HTML = ordem no celular (6, 3, 2). -->
+  <section class="offers esconder" id="angebote">
+    <div class="offer-grid">
+      <!-- 6 FLASCHEN (destaque) -->
+      <article class="offer featured o6">
+        <header>Bestes Angebot!</header>
+        <h3>6 Flaschen</h3>
+        <p class="supply">180-Tage-Vorrat</p>
+        <img src="/img/melli-6-flaschen.webp" alt="6 Flaschen Mellipure" width="1024" height="682" loading="lazy">
+        <p class="old">Statt <s>1.074 €</s></p>
+        <p class="price"><span class="cur">€</span><span class="num">49</span><span class="unit">Pro<br>Flasche</span></p>
+        <ul>
+          <li class="caps">Sie sparen 780 €</li>
+          <li class="caps">Größter Rabatt</li>
+          <li>30-Tage-Garantie</li>
+        </ul>
+        <p class="total">GESAMT: <s>1.074 €</s> <b>294 €</b></p>
+        <p class="pill free">+ Kostenloser Versand</p>
+        <a class="buy" href="https://www.direct-offers.com/r/4-drxMOuV2-w" data-value="294" data-pack="6 Flaschen">IN DEN WARENKORB!</a>
+        <div class="pay"><svg><use href="#pay-mc"/></svg><svg><use href="#pay-visa"/></svg><svg><use href="#pay-amex"/></svg><svg><use href="#pay-discover"/></svg></div>
+        <p class="pill free">+ Kostenloser Versand</p>
+        <p class="fine">inkl. MwSt. · Grundpreis: 81,67 € / 100 ml</p>
+      </article>
+      <!-- 3 FLASCHEN -->
+      <article class="offer o3">
+        <header>Gutes Angebot!</header>
+        <h3>3 Flaschen</h3>
+        <p class="supply">90-Tage-Vorrat</p>
+        <img src="/img/melli-3-flaschen.webp" alt="3 Flaschen Mellipure" width="1024" height="682" loading="lazy">
+        <p class="old">Statt <s>441 €</s></p>
+        <p class="price"><span class="cur">€</span><span class="num">69</span><span class="unit">Pro<br>Flasche</span></p>
+        <ul>
+          <li class="caps">Sie sparen 234 €</li>
+          <li>30-Tage-Garantie</li>
+        </ul>
+        <p class="total">GESAMT: <s>441 €</s> <b>207 €</b></p>
+        <p class="pill free">+ Kostenloser Versand</p>
+        <a class="buy" href="https://www.direct-offers.com/r/I7mHDX28Woqa" data-value="207" data-pack="3 Flaschen">IN DEN WARENKORB!</a>
+        <div class="pay"><svg><use href="#pay-mc"/></svg><svg><use href="#pay-visa"/></svg><svg><use href="#pay-amex"/></svg><svg><use href="#pay-discover"/></svg></div>
+        <p class="pill free">+ Kostenloser Versand</p>
+        <p class="fine">inkl. MwSt. · Grundpreis: 115,00 € / 100 ml</p>
+      </article>
+      <!-- 2 FLASCHEN -->
+      <article class="offer o2">
+        <header>2 Flaschen testen</header>
+        <h3>2 Flaschen</h3>
+        <p class="supply">60-Tage-Vorrat</p>
+        <img src="/img/melli-2-flaschen.webp" alt="2 Flaschen Mellipure" width="1024" height="682" loading="lazy">
+        <p class="price"><span class="cur">€</span><span class="num">79</span><span class="unit">Pro<br>Flasche</span></p>
+        <ul>
+          <li>Ideal zum Testen</li>
+          <li>30-Tage-Garantie</li>
+        </ul>
+        <p class="total">GESAMT: <b>158 €</b></p>
+        <p class="pill paid">+ 20 € Versand</p>
+        <a class="buy" href="https://www.direct-offers.com/r/n0Skx660acFN" data-value="158" data-pack="2 Flaschen">IN DEN WARENKORB!</a>
+        <div class="pay"><svg><use href="#pay-mc"/></svg><svg><use href="#pay-visa"/></svg><svg><use href="#pay-amex"/></svg><svg><use href="#pay-discover"/></svg></div>
+        <p class="pill paid">+ 20 € Versand</p>
+        <p class="fine">inkl. MwSt. · Grundpreis: 131,67 € / 100 ml</p>
+      </article>
+    </div>
+    <!-- Garantia / Support -->
+    <div class="support">
+      <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="arc" d="M30,84 A50,50 0 0 0 130,84"/></defs>
+        <circle cx="80" cy="80" r="78" fill="#1c3a63"/>
+        <circle cx="80" cy="80" r="66" fill="none" stroke="#fff" stroke-width="3"/>
+        <text x="80" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#fff">100%</text>
+        <text x="80" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#fff">SUPPORT</text>
+        <text font-family="Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#fff"><textPath href="#arc" startOffset="50%" text-anchor="middle">GARANTIERT</textPath></text>
+      </svg>
+      <h4>Persönliche Betreuung und voller Support</h4>
+      <p class="sub">30-Tage-Zufriedenheitsgarantie – wir stehen hinter unserem Produkt</p>
+      <p>Ihre Bestellung ist durch eine 30-tägige Geld-zurück-Garantie ab Kaufdatum abgesichert. Wenn Sie mit dem Produkt oder Ihrer Erfahrung nicht vollständig zufrieden sind, kontaktieren Sie uns einfach – wir erstatten Ihnen jeden Cent zurück.</p>
+      <p>Wir stehen Ihnen jederzeit mit Rat und Unterstützung zur Seite.</p>
+      <p>So sehr vertrauen wir auf die Qualität unserer Produkte. Bestellen Sie noch heute – völlig risikofrei. Wir begleiten Sie bei jedem Schritt!</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <nav>
+      <a href="/datenschutz/">Datenschutz</a>
+      <a href="/agb/">Nutzungsbedingungen</a>
+      <a href="/agb/#haftung">Haftungsausschluss</a>
+      <a href="#">Impressum</a>
+    </nav>
+  </div>
+  <div class="foot2">
+    <div class="wrap">
+      <p class="support-line">Für Produktsupport wenden Sie sich bitte an den Anbieter<br><a href="mailto:contact@vital-roots.site">contact@vital-roots.site</a></p>
+      <p>30-Tage-Geld-zurück-Garantie: Nicht zufrieden? Senden Sie das Produkt innerhalb von 30 Tagen zurück und erhalten Sie eine vollständige Rückerstattung.</p>
+      <p>Rücksendeadresse: c/o MelliPure<br>Kleine Esch 669<br>2841 MK Moordrecht<br>Netherlands</p>
+      <p class="small">Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene und abwechslungsreiche Ernährung sowie eine gesunde Lebensweise. Außerhalb der Reichweite von kleinen Kindern aufbewahren. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden.</p>
+      <p class="small">Diese Website ist keine offizielle Website des Herstellers. Die Bestell-Links sind Partnerlinks; bei einem Kauf erhalten wir eine Provision.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Banner de cookies: o Meta Pixel só carrega depois que o visitante aceita -->
+<div class="consent" id="consent" hidden>
+  <div class="inner">
+    <p>Wir verwenden Cookies und den Meta Pixel, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <div class="btns">
+      <button type="button" id="consent-decline">Ablehnen</button>
+      <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Meta Pixel do Mellipure, só carrega com consentimento.
+  var PIXEL_ID = ""; // TODO: ID do pixel novo
+  var CONSENT_KEY = "consent-marketing";
+
+  function loadPixel() {
+    if (window.fbq || !PIXEL_ID) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  var banner = document.getElementById("consent");
+  var choice = localStorage.getItem(CONSENT_KEY);
+  if (choice === "yes") loadPixel();
+  else if (choice !== "no") banner.hidden = false;
+
+  document.getElementById("consent-accept").addEventListener("click", function () {
+    localStorage.setItem(CONSENT_KEY, "yes");
+    banner.hidden = true;
+    loadPixel();
+  });
+  document.getElementById("consent-decline").addEventListener("click", function () {
+    localStorage.setItem(CONSENT_KEY, "no");
+    banner.hidden = true;
+  });
+
+  // Clique em qualquer "JETZT KAUFEN" = InitiateCheckout com o valor do pacote.
+  // Espera um instante para o evento sair antes de ir para o pagamento.
+  document.querySelectorAll(".offer .buy").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (!window.fbq) return;
+      e.preventDefault();
+      var url = a.href;
+      fbq('track', 'InitiateCheckout', {
+        value: parseFloat(a.dataset.value),
+        currency: 'EUR',
+        content_name: a.dataset.pack,
+        num_items: parseInt(a.dataset.pack, 10)
+      });
+      setTimeout(function () { window.location.href = url; }, 300);
+    });
+  });
+</script>
+
+<script>
+  // Teste A/B do Vturb: o player sorteia uma VSL e troca o id do elemento
+  // para "vid-<id do vídeo>". Cada VSL mostra as ofertas no seu próprio pitch.
+  // persist: quem já viu as ofertas uma vez, vê direto ao voltar na página.
+  var DELAYS = {
+    "vid-6b0f53c0d2667e16606fca53": 21 * 60 + 22, // VSL 1 (1282 s)
+    "vid-6b0f546d089bbc8906e96c75": 21 * 60 + 19  // VSL 2 (1279 s)
+  };
+  var DELAY_FALLBACK = 21 * 60 + 19; // se o id não bater, usa o menor
+  var player = document.querySelector("vturb-smartplayer");
+  player.addEventListener("player:ready", function () {
+    var delaySeconds = DELAYS[player.id] || DELAY_FALLBACK;
+    player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
+  });
+</script>
+
+</body>
+</html>
