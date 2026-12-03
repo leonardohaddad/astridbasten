@@ -233,8 +233,8 @@
 <main class="wrap">
 
   <section class="video">
-    <vturb-smartplayer id="vid-6b0fe7033ff0a74ca6a4eefa" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 125% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
-    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/players/6b0fe7033ff0a74ca6a4eefa/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    <vturb-smartplayer id="ab-6b11be4d0dfd549f8cc7521a" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>
+    <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/1c8bfaea-9aff-4ef4-af12-50dc7ddfde24/ab-test/6b11be4d0dfd549f8cc7521a/player.js", s.async=!0,document.head.appendChild(s); </script>
   </section>
 
   <!-- Ícones de pagamento (usados nos 3 cards) -->
@@ -415,9 +415,15 @@
 <script>
   // Mostra as ofertas no pitch da VSL: 01:11:30 (4290 segundos).
   // persist: quem já viu as ofertas uma vez, vê direto ao voltar na página.
-  var delaySeconds = 1 * 3600 + 11 * 60 + 30;
+  // Teste A/B: cada VSL mostra a oferta no seu pitch
+  var DELAYS = {
+    "vid-6b0fe7033ff0a74ca6a4eefa": 1 * 3600 + 11 * 60 + 30, // SITE 1 (4290 s)
+    "vid-6b11bceddd804a24437c7ad1": 1 * 3600 + 2 * 60 + 22   // SITE 2 (3742 s)
+  };
+  var DELAY_FALLBACK = 1 * 3600 + 2 * 60 + 22; // se o id não bater, usa o menor
   var player = document.querySelector("vturb-smartplayer");
   player.addEventListener("player:ready", function () {
+    var delaySeconds = DELAYS[player.id] || DELAY_FALLBACK;
     player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
   });
 </script>
