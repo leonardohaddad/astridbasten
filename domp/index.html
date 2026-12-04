@@ -333,10 +333,10 @@
   </div>
 </footer>
 
-<!-- Banner de cookies: o Meta Pixel só carrega depois que o visitante aceita -->
+<!-- Banner de cookies: Utmify/Meta Pixel só carregam depois que o visitante aceita -->
 <div class="consent" id="consent" hidden>
   <div class="inner">
-    <p>Wir verwenden Cookies und den Meta Pixel, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <p>Wir verwenden Cookies, den Meta Pixel und das Tracking-Tool Utmify, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
     <div class="btns">
       <button type="button" id="consent-decline">Ablehnen</button>
       <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
@@ -345,22 +345,19 @@
 </div>
 
 <script>
-  // Meta Pixel do Mellipure, só carrega com consentimento.
-  var PIXEL_ID = "1685647612965412";
+  // Rastreamento via Utmify (ela carrega o Meta Pixel e manda PageView,
+  // ViewContent e InitiateCheckout). Só carrega com consentimento.
+  var UTMIFY_PIXEL_ID = "6b12c67a12efbdcde2140b1c";
   var CONSENT_KEY = "consent-marketing";
 
   function loadPixel() {
-    if (window.fbq || !PIXEL_ID) return;
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', PIXEL_ID);
-    fbq('track', 'PageView');
+    if (window.__utmifyLoaded || !UTMIFY_PIXEL_ID) return;
+    window.__utmifyLoaded = true;
+    window.pixelId = UTMIFY_PIXEL_ID;
+    var u = document.createElement("script");
+    u.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
+    u.async = true; u.defer = true;
+    document.head.appendChild(u);
   }
 
   var banner = document.getElementById("consent");
@@ -378,22 +375,6 @@
     banner.hidden = true;
   });
 
-  // Clique em qualquer "JETZT KAUFEN" = InitiateCheckout com o valor do pacote.
-  // Espera um instante para o evento sair antes de ir para o pagamento.
-  document.querySelectorAll(".offer .buy").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (!window.fbq) return;
-      e.preventDefault();
-      var url = a.href;
-      fbq('track', 'InitiateCheckout', {
-        value: parseFloat(a.dataset.value),
-        currency: 'EUR',
-        content_name: a.dataset.pack,
-        num_items: parseInt(a.dataset.pack, 10)
-      });
-      setTimeout(function () { window.location.href = url; }, 300);
-    });
-  });
 </script>
 
 <script>
