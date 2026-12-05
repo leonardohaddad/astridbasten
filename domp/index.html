@@ -394,6 +394,29 @@
     banner.hidden = true;
   });
 
+  // Google Ads: conversão "Iniciar finalização de compra" no clique dos botões,
+  // com o valor do pacote. Só dispara se o visitante aceitou (gtag carregado).
+  var GADS_CHECKOUT = "AW-18614451969/kjmACKGj5MUdEIH-h6xF";
+  document.querySelectorAll(".offer .buy").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (!window.__gtmLoaded || !window.gtag) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) {
+        gtag('event', 'conversion', { send_to: GADS_CHECKOUT, value: parseFloat(a.dataset.value), currency: 'EUR' });
+        return;
+      }
+      e.preventDefault();
+      var url = a.href, gone = false;
+      function go() { if (!gone) { gone = true; window.location.href = url; } }
+      gtag('event', 'conversion', {
+        send_to: GADS_CHECKOUT,
+        value: parseFloat(a.dataset.value),
+        currency: 'EUR',
+        event_callback: go
+      });
+      setTimeout(go, 800); // se o Google demorar/bloqueado, segue para o checkout
+    });
+  });
+
 </script>
 
 <script>
