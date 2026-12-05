@@ -333,10 +333,10 @@
   </div>
 </footer>
 
-<!-- Banner de cookies: Utmify/Meta Pixel só carregam depois que o visitante aceita -->
+<!-- Banner de cookies: Utmify/Meta Pixel/Google Ads só carregam depois que o visitante aceita -->
 <div class="consent" id="consent" hidden>
   <div class="inner">
-    <p>Wir verwenden Cookies, den Meta Pixel und das Tracking-Tool Utmify, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <p>Wir verwenden Cookies, den Meta Pixel, Google Ads und das Tracking-Tool Utmify, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
     <div class="btns">
       <button type="button" id="consent-decline">Ablehnen</button>
       <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
@@ -358,6 +358,25 @@
     u.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
     u.async = true; u.defer = true;
     document.head.appendChild(u);
+    loadGoogle();
+  }
+
+  // Google Ads (via contêiner GTM-KR9XDDGS → AW-18614451969).
+  // Também só carrega com consentimento; avisa o Google (Consent Mode v2).
+  function loadGoogle() {
+    if (window.__gtmLoaded) return;
+    window.__gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    gtag('js', new Date());
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KR9XDDGS";
+    document.head.appendChild(g);
   }
 
   var banner = document.getElementById("consent");
