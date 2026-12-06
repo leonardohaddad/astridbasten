@@ -57,6 +57,30 @@
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dark); }
   .hero .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
 
+  /* Desktop: texto à esquerda, foto num cartão à direita, fundo em degradê */
+  @media (min-width: 900px) {
+    .hero {
+      background: linear-gradient(115deg, #0f1f3d 0%, #1f3c6e 48%, #8e2a3a 82%, #c62a30 100%);
+      color: #fff; padding: 64px 0;
+    }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center;
+      grid-template-areas: "h1 img" "lead img" "checks img" "btn img" "note img";
+      grid-template-rows: auto auto auto auto 1fr;
+    }
+    .hero h1 { grid-area: h1; color: #fff; font-size: 46px; }
+    .hero .lead { grid-area: lead; color: #d6deeb; font-size: 19px; }
+    .hero img {
+      grid-area: img; max-width: 520px; margin: 0 auto; border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .hero .checks { grid-area: checks; justify-self: center; margin: 22px 0 26px; }
+    .hero .checks li::before { background: var(--red); }
+    .hero .btn-row { grid-area: btn; }
+    .hero .btn { border-radius: 999px; padding: 18px 44px; box-shadow: 0 10px 28px rgba(224,38,43,.45); }
+    .hero .note { grid-area: note; color: #aebbd3; align-self: start; }
+  }
+
   /* Trust strip */
   .trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 26px 0; }
   .trust div { background: var(--g-soft); border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 12px; text-align: center; font-size: 14px; }
@@ -195,7 +219,7 @@
         <li>30 Tage Geld-zurück-Garantie</li>
         <li>Einmalzahlung – kein Abo</li>
       </ul>
-      <div><a class="btn" href="#angebote">Zu den Angeboten</a></div>
+      <div class="btn-row"><a class="btn" href="#angebote">Zu den Angeboten</a></div>
       <p class="note">Visa · Mastercard · PayPal · American Express</p>
     </div>
   </section>
