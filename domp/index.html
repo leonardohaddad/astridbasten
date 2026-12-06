@@ -396,6 +396,21 @@
 
   // Google Ads: conversão "Iniciar finalização de compra" no clique dos botões,
   // com o valor do pacote. Só dispara se o visitante aceitou (gtag carregado).
+  // Pass the ad's tracking parameters (UTMs, fbclid, gclid, src, sck…) on to the
+  // checkout links, so Utmify / Direct Offers can attribute the sale to the ad.
+  (function () {
+    var KEEP = /^(utm_\w+|fbclid|gclid|gbraid|wbraid|ttclid|src|sck|xcod)$/i;
+    var incoming = new URLSearchParams(window.location.search);
+    var pass = [];
+    incoming.forEach(function (v, k) { if (KEEP.test(k) && v) pass.push([k, v]); });
+    if (!pass.length) return;
+    document.querySelectorAll(".offer .buy").forEach(function (a) {
+      var u = new URL(a.href);
+      pass.forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); });
+      a.href = u.toString();
+    });
+  })();
+
   var GADS_CHECKOUT = "AW-18614451969/kjmACKGj5MUdEIH-h6xF";
   document.querySelectorAll(".offer .buy").forEach(function (a) {
     a.addEventListener("click", function (e) {
