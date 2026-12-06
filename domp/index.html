@@ -399,7 +399,7 @@
   // Pass the ad's tracking parameters (UTMs, fbclid, gclid, src, sck…) on to the
   // checkout links, so Utmify / Direct Offers can attribute the sale to the ad.
   (function () {
-    var KEEP = /^(utm_\w+|fbclid|gclid|gbraid|wbraid|ttclid|src|sck|xcod)$/i;
+    var KEEP = /^(utm_\w+|campaign_\w+|adset_\w+|ad_\w+|fbclid|gclid|gbraid|wbraid|ttclid|src|sck|xcod)$/i;
     var incoming = new URLSearchParams(window.location.search);
     var pass = [];
     incoming.forEach(function (v, k) { if (KEEP.test(k) && v) pass.push([k, v]); });
