@@ -181,22 +181,22 @@
   .footer .support-line a { color: #fff; text-decoration: none; }
   .footer .small { font-size: 13px; color: #c9aecf; }
 
-  /* Cookie banner */
+  /* Cookie banner (compacto: faixa fina no rodapé) */
   .consent {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
-    background: #fff; color: #1d2b3a; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
-    font-size: 14px; line-height: 1.5;
-    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97); color: #1d2b3a; box-shadow: 0 -2px 10px rgba(0,0,0,.12);
+    font-size: 12px; line-height: 1.35;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   }
   .consent[hidden] { display: none; }
-  .consent .inner { max-width: 980px; margin: 0 auto; }
-  .consent p { margin-bottom: 12px; }
+  .consent .inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+  .consent p { margin: 0; flex: 1; }
   .consent a { color: inherit; }
-  .consent .btns { display: flex; gap: 10px; }
+  .consent .btns { display: flex; gap: 6px; flex-shrink: 0; }
   .consent button {
-    flex: 1; font: inherit; font-weight: 600; font-size: 15px;
-    padding: 12px; border-radius: 8px; cursor: pointer;
-    border: 2px solid var(--navy); background: #fff; color: var(--navy);
+    font: inherit; font-weight: 600; font-size: 12px;
+    padding: 7px 12px; border-radius: 6px; cursor: pointer;
+    border: 1.5px solid var(--navy); background: #fff; color: var(--navy);
   }
   .consent button.accept { background: var(--navy); color: #fff; }
 
@@ -336,7 +336,7 @@
 <!-- Banner de cookies: Utmify/Meta Pixel/Google Ads só carregam depois que o visitante aceita -->
 <div class="consent" id="consent" hidden>
   <div class="inner">
-    <p>Wir verwenden Cookies, den Meta Pixel, Google Ads und das Tracking-Tool Utmify, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <p>Wir nutzen Cookies &amp; Tracking (Meta, Google, Utmify) zur Werbemessung. <a href="/datenschutz/">Datenschutz</a></p>
     <div class="btns">
       <button type="button" id="consent-decline">Ablehnen</button>
       <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
