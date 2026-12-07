@@ -358,7 +358,22 @@
     u.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
     u.async = true; u.defer = true;
     document.head.appendChild(u);
+    loadUtmifyGoogle();
     loadGoogle();
+  }
+
+  // Pixel Google da Utmify (liga o clique do anúncio/gclid à venda e manda a
+  // "Compra Utmify" para o Google Ads). Script decodificado e conferido:
+  // só define googlePixelId e carrega pixel-google.js da Utmify.
+  var UTMIFY_GOOGLE_PIXEL_ID = "6b16cc24e34b3159bece11d2";
+  function loadUtmifyGoogle() {
+    if (window.__utmifyGoogleLoaded || !UTMIFY_GOOGLE_PIXEL_ID) return;
+    window.__utmifyGoogleLoaded = true;
+    window.googlePixelId = UTMIFY_GOOGLE_PIXEL_ID;
+    var ug = document.createElement("script");
+    ug.src = "https://cdn.utmify.com.br/scripts/pixel/pixel-google.js";
+    ug.async = true; ug.defer = true;
+    document.head.appendChild(ug);
   }
 
   // Google Ads (via contêiner GTM-KR9XDDGS → AW-18614451969).
