@@ -382,7 +382,7 @@
 <!-- Banner de cookies: o Meta Pixel só carrega depois que o visitante aceita -->
 <div class="consent" id="consent" hidden>
   <div class="inner">
-    <p>Wir verwenden Cookies und den Meta Pixel, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <p>Wir verwenden Cookies sowie den Meta Pixel und den Taboola Pixel, um die Wirkung unserer Werbung zu messen. Sie können zustimmen oder ablehnen. Mehr dazu in unserer <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
     <div class="btns">
       <button type="button" id="consent-decline">Ablehnen</button>
       <button type="button" class="accept" id="consent-accept">Akzeptieren</button>
@@ -409,15 +409,31 @@
     fbq('track', 'PageView');
   }
 
+  // Taboola Pixel (ID 2159263), só carrega com consentimento, junto com o Meta.
+  function loadTaboola() {
+    if (document.getElementById("tb_tfa_script")) return;
+    window._tfa = window._tfa || [];
+    window._tfa.push({notify: 'event', name: 'page_view', id: 2159263});
+    !function (t, f, a, x) {
+      if (!document.getElementById(x)) {
+        t.async = 1; t.src = a; t.id = x; f.parentNode.insertBefore(t, f);
+      }
+    }(document.createElement('script'),
+      document.getElementsByTagName('script')[0],
+      '//cdn.taboola.com/libtrc/unip/2159263/tfa.js',
+      'tb_tfa_script');
+  }
+
   var banner = document.getElementById("consent");
   var choice = localStorage.getItem(CONSENT_KEY);
-  if (choice === "yes") loadPixel();
+  if (choice === "yes") { loadPixel(); loadTaboola(); }
   else if (choice !== "no") banner.hidden = false;
 
   document.getElementById("consent-accept").addEventListener("click", function () {
     localStorage.setItem(CONSENT_KEY, "yes");
     banner.hidden = true;
     loadPixel();
+    loadTaboola();
   });
   document.getElementById("consent-decline").addEventListener("click", function () {
     localStorage.setItem(CONSENT_KEY, "no");
