@@ -425,8 +425,11 @@
   }
 
   var banner = document.getElementById("consent");
+  // TESTE: banner de cookies desligado, pixels (Meta + Taboola) carregam direto para todos.
+  // Para voltar a pedir consentimento, troque para: var SKIP_CONSENT = false;
+  var SKIP_CONSENT = true;
   var choice = localStorage.getItem(CONSENT_KEY);
-  if (choice === "yes") { loadPixel(); loadTaboola(); }
+  if (SKIP_CONSENT || choice === "yes") { loadPixel(); loadTaboola(); }
   else if (choice !== "no") banner.hidden = false;
 
   document.getElementById("consent-accept").addEventListener("click", function () {
