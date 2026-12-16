@@ -490,17 +490,24 @@
 
 <script>
   // Mesmo rastreamento do /domp: Utmify + Google Ads (GTM), só com consentimento.
-  var UTMIFY_PIXEL_ID = "6b12c67a12efbdcde2140b1c";
+  // Meta Pixel da MelliPure, direto na página (antes vinha pela Utmify, com o
+  // pixel da conta que caiu). Não religar o pixel.js da Utmify junto com este:
+  // os eventos sairiam duplicados.
+  var META_PIXEL_ID = "29493127500344864";
   var CONSENT_KEY = "consent-marketing";
 
   function loadPixel() {
-    if (window.__utmifyLoaded || !UTMIFY_PIXEL_ID) return;
-    window.__utmifyLoaded = true;
-    window.pixelId = UTMIFY_PIXEL_ID;
-    var u = document.createElement("script");
-    u.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
-    u.async = true; u.defer = true;
-    document.head.appendChild(u);
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
     loadUtmifyGoogle();
     loadGoogle();
   }
@@ -568,8 +575,24 @@
   var GADS_CHECKOUT = "AW-18614451969/kjmACKGj5MUdEIH-h6xF";
   document.querySelectorAll(".offer .buy").forEach(function (a) {
     a.addEventListener("click", function (e) {
-      if (!window.__gtmLoaded || !window.gtag) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) {
+      var newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1;
+      if (window.fbq) {
+        fbq('track', 'InitiateCheckout', {
+          value: parseFloat(a.dataset.value),
+          currency: 'EUR',
+          content_name: a.dataset.pack,
+          num_items: parseInt(a.dataset.pack, 10)
+        });
+      }
+      if (!window.__gtmLoaded || !window.gtag) {
+        // Sem Google: espera um instante para o evento do Meta sair.
+        if (window.fbq && !newTab) {
+          e.preventDefault();
+          setTimeout(function () { window.location.href = a.href; }, 300);
+        }
+        return;
+      }
+      if (newTab) {
         gtag('event', 'conversion', { send_to: GADS_CHECKOUT, value: parseFloat(a.dataset.value), currency: 'EUR' });
         return;
       }
