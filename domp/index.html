@@ -66,9 +66,14 @@
     padding: 20px 0 18px;
     text-wrap: balance;
   }
+  /* Efeito marca-texto */
+  h1 mark {
+    background: #ffe34d; color: inherit; padding: .02em .16em; border-radius: 4px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
 
   /* Video */
-  .video { max-width: 720px; margin: 24px auto 32px; }
+  .video { max-width: 720px; margin: 0 auto 32px; }
   .video-placeholder {
     aspect-ratio: 16 / 9;
     background: #000; color: #9aa6b2;
@@ -216,6 +221,7 @@
 </div>
 
 <main class="wrap">
+  <h1>Warum so viele Menschen mit Typ-2-Diabetes alles richtig machen – und der Langzeitwert <mark>trotzdem nicht sinkt</mark></h1>
 
   <section class="video">
     <vturb-smartplayer id="ab-6b0f56620789bc0ba665b623" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer>
