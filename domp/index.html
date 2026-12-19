@@ -66,6 +66,11 @@
     padding: 20px 0 18px;
     text-wrap: balance;
   }
+  /* Manchete aparece aos 4 s de vídeo (script no fim da página). O espaço já fica
+     reservado para o vídeo não pular. Se o vídeo não tocar, aparece aos 10 s. */
+  #manchete { opacity: 0; animation: aparecer .5s ease-out 10s forwards; }
+  #manchete.visivel { animation: none; opacity: 1; transition: opacity .5s ease-out; }
+  @keyframes aparecer { to { opacity: 1; } }
   /* Efeito marca-texto */
   h1 mark {
     background: linear-gradient(transparent 22%, #ffe34d 22%, #ffe34d 90%, transparent 90%);
@@ -222,7 +227,7 @@
 </div>
 
 <main class="wrap">
-  <h1>Warum so viele Menschen mit <span style="white-space:nowrap">Typ-2-Diabetes</span> alles richtig machen – und der Langzeitwert <mark>trotzdem nicht sinkt</mark></h1>
+  <h1 id="manchete">Warum so viele Menschen mit <span style="white-space:nowrap">Typ-2-Diabetes</span> alles richtig machen – und der Langzeitwert <mark>trotzdem nicht sinkt</mark></h1>
 
   <section class="video">
     <vturb-smartplayer id="ab-6b0f56620789bc0ba665b623" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer>
@@ -490,6 +495,15 @@
   };
   var DELAY_FALLBACK = 21 * 60 + 19; // se o id não bater, usa o menor
   var player = document.querySelector("vturb-smartplayer");
+
+  // Manchete: aparece quando o vídeo chega a MANCHETE_SEGUNDOS.
+  var MANCHETE_SEGUNDOS = 4;
+  var mancheteTimer = setInterval(function () {
+    if (!(player.currentTime >= MANCHETE_SEGUNDOS)) return;
+    clearInterval(mancheteTimer);
+    document.getElementById("manchete").classList.add("visivel");
+  }, 200);
+
   player.addEventListener("player:ready", function () {
     var delaySeconds = DELAYS[player.id] || DELAY_FALLBACK;
     player.displayHiddenElements(delaySeconds, [".esconder"], { persist: true });
