@@ -377,8 +377,8 @@
   }
 
   var banner = document.getElementById("consent");
-  // true = banner de cookies desligado, pixel carrega direto para todos.
-  var SKIP_CONSENT = false;
+  // TESTE: true = banner de cookies desligado, pixel carrega direto para todos. false = volta a pedir.
+  var SKIP_CONSENT = true;
   var choice = localStorage.getItem(CONSENT_KEY);
   if (SKIP_CONSENT || choice === "yes") loadPixel();
   else if (PIXEL_ID && choice !== "no") banner.hidden = false;
